@@ -17,6 +17,7 @@ import {
   searchDatosGobEs,
   searchDataGouvFr,
   searchDataEuropaEu,
+  searchOpendataSwiss,
 } from "../src/connectors/livePortalClient.js";
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -118,7 +119,7 @@ function renderKpisAndCharts(filtered) {
     .join("");
 
   // Portal coverage bar chart
-  const portals = ["datos.gob.es", "data.gouv.fr", "data.europa.eu", "dane.gov.pl"];
+  const portals = ["datos.gob.es", "data.gouv.fr", "opendata.swiss", "data.europa.eu", "dane.gov.pl"];
   const portalContainer = document.getElementById("chart-portals");
   portalContainer.innerHTML = portals
     .map((p) => {
@@ -222,6 +223,8 @@ async function handleLivePortalQuery() {
       fetched = await searchDatosGobEs(kw, 12);
     } else if (targetPortal === "data.gouv.fr") {
       fetched = await searchDataGouvFr(kw, 12);
+    } else if (targetPortal === "opendata.swiss") {
+      fetched = await searchOpendataSwiss(kw, 12);
     } else {
       fetched = await searchDataEuropaEu(kw, 12);
     }

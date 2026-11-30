@@ -1,12 +1,22 @@
 {
   "name": "eu-open-data-accessibility-observatory",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "European Public-Sector Open-Data & Document Accessibility Observatory (DCAT-AP v3, 5-Star Open Data, EN 301 549 Clause 10 / ISO 14289-1 PDF/UA-1, CSV & JSON-stat) reusing official catalogs from datos.gob.es, data.gouv.fr, data.europa.eu, and dane.gov.pl.",
   "type": "module",
   "main": "./src/index.js",
   "bin": {
     "observatory": "./src/cli.js"
   },
+  "files": [
+    "src/",
+    "data/official-catalog-snapshot.json",
+    "publiccode.yml",
+    "CITATION.cff",
+    "REUSE.toml",
+    "SECURITY.md",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "test": "node --test tests/observatory.test.js",
     "summary": "node src/cli.js summary",

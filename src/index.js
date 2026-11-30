@@ -24,4 +24,5 @@ export {
   searchDatosGobEs,
   searchDataGouvFr,
   searchDataEuropaEu,
+  searchOpendataSwiss,
 } from "./connectors/livePortalClient.js";

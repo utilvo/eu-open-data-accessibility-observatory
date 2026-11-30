@@ -144,3 +144,38 @@ export async function searchDataEuropaEu(query = "accessibility public sector", 
     };
   });
 }
+
+/**
+ * Search Switzerland's opendata.swiss CKAN v3 live catalog.
+ * @param {string} query
+ * @param {number} [rows=12]
+ * @returns {Promise<Object[]>}
+ */
+export async function searchOpendataSwiss(query = "e-government", rows = 12) {
+  const url = `https://ckan.opendata.swiss/api/3/action/package_search?q=${encodeURIComponent(query)}&rows=${rows}`;
+  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error(`opendata.swiss HTTP ${res.status}`);
+  const payload = await res.json();
+  const items = (payload.result && payload.result.results) || [];
+
+  return items.map((item) => {
+    const resources = item.resources || [];
+    const formats = resources.map((r) => String(r.format || "").toLowerCase()).filter(Boolean);
+    const orgTitle = item.organization && item.organization.title;
+    return {
+      id: `ch:${String(item.name || item.id || "").slice(0, 72)}`,
+      portal: "opendata.swiss",
+      country: "CH",
+      title: pickText(item.title) || String(item.name),
+      description: pickText(item.description).slice(0, 420),
+      publisher: pickText(orgTitle) || "Swiss Federal Administration",
+      license: String(item.license_id || "terms_open"),
+      issued: String(item.issued || item.metadata_created || "").slice(0, 10),
+      modified: String(item.modified || item.metadata_modified || "").slice(0, 10),
+      formats: formats.length ? formats : ["csv"],
+      distributionsCount: Math.max(resources.length, 1),
+      keywords: ["dcat-ap-ch", "ech-0059", "switzerland"],
+      sourceUrl: `https://opendata.swiss/en/dataset/${item.name}`,
+    };
+  });
+}

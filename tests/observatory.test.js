@@ -117,12 +117,13 @@ test("Open Tabular Schema Auditor validates European semicolon CSVs and JSON-sta
   assert.equal(cubeReport.score, 100);
 });
 
-test("Official harvested catalog snapshot contains verified ES, FR, EU, and PL datasets", () => {
+test("Official harvested catalog snapshot contains verified ES, FR, CH, EU, and PL datasets", () => {
   const snapshot = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, "utf8"));
-  assert.ok(snapshot.totalDatasets >= 40, "Expected at least 40 verified official datasets");
+  assert.ok(snapshot.totalDatasets >= 55, "Expected at least 55 verified official datasets");
   const portals = new Set(snapshot.datasets.map((d) => d.portal));
   assert.ok(portals.has("datos.gob.es"));
   assert.ok(portals.has("data.gouv.fr"));
+  assert.ok(portals.has("opendata.swiss"));
   assert.ok(portals.has("data.europa.eu"));
   assert.ok(portals.has("dane.gov.pl"));
 

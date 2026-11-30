@@ -362,16 +362,76 @@ def harvest_poland() -> list[dict]:
     return records
 
 
+def harvest_switzerland() -> list[dict]:
+    queries = [
+        "https://ckan.opendata.swiss/api/3/action/package_search?q=e-government+OR+barrierefreiheit+OR+digitalisierung&rows=8",
+        "https://ckan.opendata.swiss/api/3/action/package_search?q=verwaltung+statistik&rows=8",
+    ]
+    seen = set()
+    records = []
+    for url in queries:
+        try:
+            payload = fetch_json(url)
+            items = payload.get("result", {}).get("results", [])
+        except Exception:
+            continue
+
+        for item in items:
+            slug = item.get("name")
+            if not slug or slug in seen:
+                continue
+            resources = item.get("resources") or []
+            fmts = [str(r.get("format") or "").lower() for r in resources if r.get("format")]
+            if not fmts:
+                continue
+            seen.add(slug)
+
+            title = pick_multilang(item.get("title"), ("en", "fr", "de", "it")) or slug
+            desc = pick_multilang(item.get("description"), ("en", "fr", "de", "it"))
+            org_obj = item.get("organization") or {}
+            org_title = pick_multilang(org_obj.get("title"), ("en", "fr", "de", "it")) or "Swiss Federal Administration"
+
+            kw_obj = item.get("keywords") or {}
+            keywords = []
+            if isinstance(kw_obj, dict):
+                for lang_kws in kw_obj.values():
+                    if isinstance(lang_kws, list):
+                        keywords.extend([str(k) for k in lang_kws if k])
+            keywords = list(dict.fromkeys(keywords))[:8] or ["switzerland", "dcat-ap-ch", "ech-0059"]
+
+            records.append(
+                {
+                    "id": f"ch:{slug[:72]}",
+                    "portal": "opendata.swiss",
+                    "country": "CH",
+                    "title": title,
+                    "description": re.sub(r"\s+", " ", desc).strip()[:420],
+                    "publisher": org_title,
+                    "license": str(item.get("license_id") or "terms_open"),
+                    "issued": str(item.get("issued") or item.get("metadata_created") or "")[:10],
+                    "modified": str(item.get("modified") or item.get("metadata_modified") or "")[:10],
+                    "formats": fmts,
+                    "distributionsCount": len(resources),
+                    "keywords": keywords,
+                    "sourceUrl": f"https://opendata.swiss/en/dataset/{slug}",
+                }
+            )
+            if len(records) >= 10:
+                return records
+    return records
+
+
 def main():
     es = harvest_spain()
     fr = harvest_france()
+    ch = harvest_switzerland()
     eu = harvest_eu()
     pl = harvest_poland()
-    all_datasets = es + fr + eu + pl
+    all_datasets = es + fr + ch + eu + pl
 
     snapshot = {
-        "schemaVersion": "1.0.0",
-        "standard": "DCAT-AP v3.0 / EN 301 549 v3.2.1",
+        "schemaVersion": "1.1.0",
+        "standard": "DCAT-AP v3.0 / DCAT-AP CH v2 / EN 301 549 v3.2.1",
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "portals": [
             {
@@ -389,6 +449,14 @@ def main():
                 "apiEndpoint": "https://www.data.gouv.fr/api/1/datasets/",
                 "legalFramework": "RGAA 4.1 & Loi pour une République numérique (Licence Ouverte 2.0)",
                 "datasetCount": len(fr),
+            },
+            {
+                "id": "opendata.swiss",
+                "country": "CH",
+                "name": "Swiss Public Administration Open Government Data Portal (BFS / FSO)",
+                "apiEndpoint": "https://ckan.opendata.swiss/api/3/action/package_search",
+                "legalFramework": "EMBAG / OGD Strategy Switzerland & eCH-0059 Accessibility Standard (EN 301 549)",
+                "datasetCount": len(ch),
             },
             {
                 "id": "data.europa.eu",
@@ -429,7 +497,7 @@ def main():
         json.dump(snapshot, f, ensure_ascii=False, indent=2)
         f.write(";\n")
 
-    print(f"Saved {len(all_datasets)} verified official datasets (ES={len(es)}, FR={len(fr)}, EU={len(eu)}, PL={len(pl)})")
+    print(f"Saved {len(all_datasets)} verified official datasets (ES={len(es)}, FR={len(fr)}, CH={len(ch)}, EU={len(eu)}, PL={len(pl)})")
 
 
 if __name__ == "__main__":

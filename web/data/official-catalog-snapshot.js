@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Auto-generated official open-data snapshot (datos.gob.es, data.gouv.fr, data.europa.eu, dane.gov.pl)
 export const OFFICIAL_CATALOG_SNAPSHOT = {
-  "schemaVersion": "1.0.0",
-  "standard": "DCAT-AP v3.0 / EN 301 549 v3.2.1",
-  "generatedAt": "2026-11-30T14:06:55Z",
+  "schemaVersion": "1.1.0",
+  "standard": "DCAT-AP v3.0 / DCAT-AP CH v2 / EN 301 549 v3.2.1",
+  "generatedAt": "2026-11-30T14:45:29Z",
   "portals": [
     {
       "id": "datos.gob.es",
@@ -22,6 +22,14 @@ export const OFFICIAL_CATALOG_SNAPSHOT = {
       "datasetCount": 14
     },
     {
+      "id": "opendata.swiss",
+      "country": "CH",
+      "name": "Swiss Public Administration Open Government Data Portal (BFS / FSO)",
+      "apiEndpoint": "https://ckan.opendata.swiss/api/3/action/package_search",
+      "legalFramework": "EMBAG / OGD Strategy Switzerland & eCH-0059 Accessibility Standard (EN 301 549)",
+      "datasetCount": 10
+    },
+    {
       "id": "data.europa.eu",
       "country": "EU",
       "name": "Official Portal for European Data (Publications Office of the EU)",
@@ -38,7 +46,7 @@ export const OFFICIAL_CATALOG_SNAPSHOT = {
       "datasetCount": 8
     }
   ],
-  "totalDatasets": 50,
+  "totalDatasets": 60,
   "datasets": [
     {
       "id": "es:a16003011-edificios-de-viviendas-de-la-c-a-de-euskadi-por-ambitos-territ",
@@ -803,6 +811,30 @@ export const OFFICIAL_CATALOG_SNAPSHOT = {
       "sourceUrl": "https://www.data.gouv.fr/datasets/outils-gratuits-pour-tester-laccessibilite-numerique-dun-site-ou-dun-document-2026"
     },
     {
+      "id": "fr:palmares-2026-de-la-transparence-sur-laccessibilite-numerique-des-100-pl",
+      "portal": "data.gouv.fr",
+      "country": "FR",
+      "title": "Palmarès 2026 de la transparence sur l'accessibilité numérique des 100 plus grandes villes",
+      "description": "Classement des communes les plus peuplées de France (86 classées sur 100, les 14 autres faute de lecture ou de test de leur site) selon les informations sur l'accessibilité numérique qu'elles publient sur leur site, vérifiées à la main le 13 novembre 2026, et selon six outils de test automatique open source. Présentation, barème, méthode, classement et preuves ville par ville : <https://claren.fr/barometre/palmares/>",
+      "publisher": "Claren",
+      "license": "cc-by",
+      "issued": "2026-11-13",
+      "modified": "2026-11-13",
+      "formats": [
+        "csv",
+        "json"
+      ],
+      "distributionsCount": 2,
+      "keywords": [
+        "accessibilite-numerique",
+        "communes",
+        "declaration-d-accessibilite",
+        "palmares",
+        "rgaa"
+      ],
+      "sourceUrl": "https://www.data.gouv.fr/datasets/palmares-2026-de-la-transparence-sur-laccessibilite-numerique-des-100-plus-grandes-villes"
+    },
+    {
       "id": "fr:aides-du-fiphfp-pour-laccessibilite-numerique-des-employeurs-publics-pla",
       "portal": "data.gouv.fr",
       "country": "FR",
@@ -826,30 +858,6 @@ export const OFFICIAL_CATALOG_SNAPSHOT = {
         "rgaa"
       ],
       "sourceUrl": "https://www.data.gouv.fr/datasets/aides-du-fiphfp-pour-laccessibilite-numerique-des-employeurs-publics-plafonds-et-taux-2026"
-    },
-    {
-      "id": "fr:palmares-2026-de-la-transparence-sur-laccessibilite-numerique-des-100-pl",
-      "portal": "data.gouv.fr",
-      "country": "FR",
-      "title": "Palmarès 2026 de la transparence sur l'accessibilité numérique des 100 plus grandes villes",
-      "description": "Classement des communes les plus peuplées de France (86 classées sur 100, les 14 autres faute de lecture ou de test de leur site) selon les informations sur l'accessibilité numérique qu'elles publient sur leur site, vérifiées à la main le 13 novembre 2026, et selon six outils de test automatique open source. Présentation, barème, méthode, classement et preuves ville par ville : <https://claren.fr/barometre/palmares/>",
-      "publisher": "Claren",
-      "license": "cc-by",
-      "issued": "2026-11-13",
-      "modified": "2026-11-13",
-      "formats": [
-        "csv",
-        "json"
-      ],
-      "distributionsCount": 2,
-      "keywords": [
-        "accessibilite-numerique",
-        "communes",
-        "declaration-d-accessibilite",
-        "palmares",
-        "rgaa"
-      ],
-      "sourceUrl": "https://www.data.gouv.fr/datasets/palmares-2026-de-la-transparence-sur-laccessibilite-numerique-des-100-plus-grandes-villes"
     },
     {
       "id": "fr:barometre-de-laccessibilite-numerique-des-sites-des-communes-par-departe",
@@ -1055,6 +1063,253 @@ export const OFFICIAL_CATALOG_SNAPSHOT = {
         "secheresse"
       ],
       "sourceUrl": "https://www.data.gouv.fr/datasets/decisions-de-catastrophe-naturelle-publiees-au-journal-officiel-communes-reconnues-et-refusees"
+    },
+    {
+      "id": "ch:barrierefreiheit",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "Barrierefreiheit",
+      "description": "Pro Infirmis ZUERST - Barrierefreiheit: Angebote für Menschen mit Behinderung, Rollstuhlparkplätze, Rollstuhl-WC, barrierefreie Zugänge.",
+      "publisher": "Office of Geoinformation, Canton of Glarus",
+      "license": "terms_open",
+      "issued": "2025-05-29",
+      "modified": "2021-01-11",
+      "formats": [
+        "zip",
+        "wms",
+        "wms",
+        "wms",
+        "wms"
+      ],
+      "distributionsCount": 5,
+      "keywords": [
+        "erschliessung",
+        "offentliches-gebaude",
+        "begegnugsort"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/barrierefreiheit"
+    },
+    {
+      "id": "ch:landwirtschaftsbetriebe-benutzte-digitalisierung-grunde-risiken-und-vorg",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "Exploitations agricoles: digitalisation utilisée, raisons, risques et utilisation prévue selon le canton",
+      "description": "Ce dataset présente le nombre d'exploitations agricoles selon le canton et la digitalisation employée, en 2020.",
+      "publisher": "Federal Statistical Office FSO",
+      "license": "terms_open",
+      "issued": "2021-11-23",
+      "modified": "2026-11-30",
+      "formats": [
+        "service",
+        "html",
+        "html",
+        "service"
+      ],
+      "distributionsCount": 4,
+      "keywords": [
+        "agriculture-and-forestry",
+        "land--und-forstwirtschaft",
+        "agriculture-et-sylviculture",
+        "agricoltura-e-selvicoltura"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/landwirtschaftsbetriebe-benutzte-digitalisierung-grunde-risiken-und-vorgesehene-nutzung-nach-ka"
+    },
+    {
+      "id": "ch:landwirtschaftsbetriebe-benutzte-digitalisierung-grunde-risiken-und-vorg",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "Exploitations agricoles: digitalisation utilisée, risques et utilisation prévue selon la région",
+      "description": "Ce dataset présente le nombre d'exploitations agricoles selon la région (plaine, collines, montagne) et la digitalisation employée, en 2020.",
+      "publisher": "Federal Statistical Office FSO",
+      "license": "terms_open",
+      "issued": "2021-11-23",
+      "modified": "2026-11-30",
+      "formats": [
+        "html",
+        "service",
+        "service",
+        "html"
+      ],
+      "distributionsCount": 4,
+      "keywords": [
+        "agriculture-and-forestry",
+        "land--und-forstwirtschaft",
+        "agriculture-et-sylviculture",
+        "agricoltura-e-selvicoltura"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/landwirtschaftsbetriebe-benutzte-digitalisierung-grunde-risiken-und-vorgesehene-nutzung-nach-re"
+    },
+    {
+      "id": "ch:e-commerce-und-e-banking1",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "e-commerce et e-banking",
+      "description": "Ce dataset présente les données annuelles des dépenses effectuées par internet (dépenses mensuelles effectuées par internet par ménage, part des dépenses mensuelles totales effectuées par internet, part des ménages ayant effectué des dépenses par internet et total annuel des dépenses par internet pour l'ensemble des ménages) selon la catégorie de dépense, depuis 2002. Les descriptions des variables du fichier CSV son",
+      "publisher": "Federal Statistical Office FSO",
+      "license": "terms_open",
+      "issued": "2026-06-02",
+      "modified": "2026-11-30",
+      "formats": [
+        "ods",
+        "csv",
+        "html",
+        "html"
+      ],
+      "distributionsCount": 4,
+      "keywords": [
+        "culture-media-information-society-sports",
+        "kultur-medien-informationsgesellschaft-sport",
+        "culture-medias-societe-de-linformation-sport",
+        "cultura-media-societa-dellinformazione-sport"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/e-commerce-und-e-banking1"
+    },
+    {
+      "id": "ch:staatsausgaben-nach-aufgabenbereichen-cofog6",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "Expenditure of general government by function (COFOG)",
+      "description": "This dataset presents the annual figures for the expenditure of general government by function (COFOG), as well as their variation, by institutional sector (general government, central government, state government, local government and social security funds) and classification of the functions of government, since 1995. Descriptions of the variables in the CSV file are available in the Appendix.",
+      "publisher": "Federal Statistical Office FSO",
+      "license": "terms_open",
+      "issued": "2024-02-02",
+      "modified": "2026-11-30",
+      "formats": [
+        "html",
+        "html",
+        "csv",
+        "html",
+        "html",
+        "ods"
+      ],
+      "distributionsCount": 6,
+      "keywords": [
+        "national-economy",
+        "volkswirtschaft",
+        "economie-nationale",
+        "economia-nazionale"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/staatsausgaben-nach-aufgabenbereichen-cofog6"
+    },
+    {
+      "id": "ch:informationen-zur-zuganglichkeit-offentlicher-gebaude-der-stadt-zurich",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "Informationen zur Zugänglichkeit öffentlicher Gebäude der Stadt Zürich",
+      "description": "Dieser Datensatz enthält Informationen zur Zugänglichkeit öffentlicher Gebäude, die von Pro Infirmis erfasst wurden. Abgedeckt werden verschiedene Aspekte der Zugänglichkeit, darunter Rollstuhlgängigkeit, Zugänglichkeit für Menschen mit Seh- oder kognitiver Beeinträchtigung.",
+      "publisher": "City of Zurich",
+      "license": "terms_open",
+      "issued": "2026-06-01",
+      "modified": "2026-11-28",
+      "formats": [
+        "csv"
+      ],
+      "distributionsCount": 1,
+      "keywords": [
+        "api",
+        "barrierefreiheit",
+        "gebaeude",
+        "github",
+        "parkplatz",
+        "rollstuhl",
+        "tabelle",
+        "wc"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/informationen-zur-zuganglichkeit-offentlicher-gebaude-der-stadt-zurich"
+    },
+    {
+      "id": "ch:landwirtschaftsbetriebe-benutzte-digitalisierung-grunde-risiken-und-vorg",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "Exploitations agricoles: digitalisation utilisée, risques et utilisation prévue selon la classe de taille SAU",
+      "description": "Ce dataset présente le nombre d'exploitations agricoles selon la classe de taille de la surface agricole utile et la digitalisation employée, en 2020.",
+      "publisher": "Federal Statistical Office FSO",
+      "license": "terms_open",
+      "issued": "2021-11-23",
+      "modified": "2026-11-30",
+      "formats": [
+        "service",
+        "html",
+        "html",
+        "service"
+      ],
+      "distributionsCount": 4,
+      "keywords": [
+        "agriculture-and-forestry",
+        "land--und-forstwirtschaft",
+        "agriculture-et-sylviculture",
+        "agricoltura-e-selvicoltura"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/landwirtschaftsbetriebe-benutzte-digitalisierung-grunde-risiken-und-vorgesehene-nutzung-nach-gr"
+    },
+    {
+      "id": "ch:hepatitis-e",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "Hepatitis E",
+      "description": "Data on the spread and development of hepatitis E infections and cases in Switzerland and the Principality of Liechtenstein. You will find data on cases from the mandatory reporting system.",
+      "publisher": "Communicable Diseases Division",
+      "license": "terms_open",
+      "issued": "2025-08-12",
+      "modified": "2026-11-25",
+      "formats": [
+        "csv"
+      ],
+      "distributionsCount": 1,
+      "keywords": [
+        "hepatitis-e-foph",
+        "hepatitis-e-bag",
+        "hepatite-e-ofsp",
+        "epatite-e-ufsp"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/hepatitis-e"
+    },
+    {
+      "id": "ch:nettoaufwand-allgemeine-verwaltung-fr-einw",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "Nettoaufwand allgemeine Verwaltung [Fr./Einw.]",
+      "description": "Bruttoaufwand - Bruttoertrag (der Laufenden Rechnung). Aussage: Durch Steuern zu finanzierender Anteil des betreffenden Hauptaufgabenbereichs. Grundlage ist die Konsolidierte Gemeinde. Der Haushalt der Schulgemeinde wird dabei anteilsmässig in den Haushalt der poltischen Gemeinden umgelegt. Umstellung des Rechnungsmodells von HRM1 auf HRM2 ab Rechnungsjahr 2019.",
+      "publisher": "Amt für Statistik und Daten Kanton Zürich",
+      "license": "terms_open",
+      "issued": "2016-01-20",
+      "modified": "2026-03-28",
+      "formats": [
+        "csv"
+      ],
+      "distributionsCount": 1,
+      "keywords": [
+        "nichtweitergefuehrt",
+        "gemeindeverwaltung",
+        "bezirke",
+        "finanzaufwand",
+        "kantonzuerich",
+        "oeffentlichefinanzen",
+        "gemeindefinanzen",
+        "gemeinden"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/nettoaufwand-allgemeine-verwaltung-fr-einw"
+    },
+    {
+      "id": "ch:mitarbeitende-kantonale-verwaltung-zug",
+      "portal": "opendata.swiss",
+      "country": "CH",
+      "title": "Mitarbeitende kantonale Verwaltung Zug",
+      "description": "Anzahl Mitarbeitende inklusive den kantonalen Lehrpersonen nach Direktionen und Geschlecht (ohne Aushilfen und Hilfskräfte), Jahre 2012 bis 2024. Jeweils am Stichtag 31.12. Ab 2014 neu inkl. befristet angestellter Lehrpersonen, die im Hauptamt verbucht werden. Ab 2015 neu inkl. Reinigungspersonal. (QUELLE: Kanton Zug, Personalamt)",
+      "publisher": "Canton of Zug",
+      "license": "terms_open",
+      "issued": "2024-12-02",
+      "modified": "2025-09-17",
+      "formats": [
+        "csv",
+        "json"
+      ],
+      "distributionsCount": 2,
+      "keywords": [
+        "beschaftigung",
+        "kantonale-verwaltung"
+      ],
+      "sourceUrl": "https://opendata.swiss/en/dataset/mitarbeitende-kantonale-verwaltung-zug"
     },
     {
       "id": "eu:public-sector-facility-time-publication",
