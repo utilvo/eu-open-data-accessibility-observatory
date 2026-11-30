@@ -1,0 +1,16 @@
+version = 1
+SPDX-PackageName = "eu-open-data-accessibility-observatory"
+SPDX-PackageSupplier = "Islam Ayoub <info@utilvo.com>"
+SPDX-PackageDownloadLocation = "https://github.com/utilvo/eu-open-data-accessibility-observatory"
+
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Islam Ayoub — Utilvo Document & Open-Data Accessibility Lab"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["data/official-catalog-snapshot.json", "web/data/official-catalog-snapshot.js"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Public Sector Open Data Portals (datos.gob.es, data.gouv.fr, data.europa.eu, dane.gov.pl) & Utilvo Lab"
+SPDX-License-Identifier = "CC-BY-4.0"

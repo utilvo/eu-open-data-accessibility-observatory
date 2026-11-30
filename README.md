@@ -9,6 +9,8 @@
 **FR · Observatoire Européen des Données Ouvertes et de l'Accessibilité Documentaire Publique**  
 **PL · Europejskie Obserwatorium Otwartych Danych i Dostępności Dokumentów Publicznych**
 
+![European Public-Sector Open-Data & Document Accessibility Observatory](./docs/observatory-overview.png)
+
 An open-source **Open-Data Re-use Application, ESM SDK, and CLI** (`publiccode.yml` v0.4 compliant) whose primary mission is ingesting, cross-referencing, and auditing official datasets from Europe's sovereign open-data portals:
 
 1. **Spain (`datos.gob.es` — Iniciativa Aporta / Red.es / AGE):** RDF/Linked-Data JSON catalog API (`https://datos.gob.es/apidata/catalog/dataset.json`), evaluating compliance with **Ley 37/2007** and **Real Decreto 1112/2018**.
@@ -86,7 +88,6 @@ eu-open-data-accessibility-observatory/
 ## Maintainer & Companion Technical Research
 
 Developed and maintained by **Islam Ayoub** at the **Utilvo Document & Open-Data Accessibility Lab** ([utilvo.com](https://utilvo.com)):
-- Deep browser-based ISO 14289-1 & Matterhorn Protocol inspection: [Utilvo PDF/UA Accessibility Checker](https://utilvo.com/pdf-tools/pdf-accessibility-checker)
-- Interactive open tabular CSV validation & editing: [Utilvo CSV Schema Viewer & Editor](https://utilvo.com/developer-utilities/csv-viewer-editor)
+- Companion browser-based ISO 14289-1 & Matterhorn Protocol inspection engine: [Utilvo PDF/UA Accessibility Checker](https://utilvo.com/pdf-tools/pdf-accessibility-checker)
 
 Licensed under the [MIT License](./LICENSE). Derived benchmark datasets are released under **CC-BY 4.0** with full attribution to `datos.gob.es`, `data.gouv.fr`, `data.europa.eu`, and `dane.gov.pl`.

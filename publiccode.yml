@@ -50,6 +50,8 @@ description:
       - "Evaluación automatizada DCAT-AP v3 e índice de 5 estrellas de Tim Berners-Lee por ministerio u organismo"
       - "Auditor local 100% en memoria (cero subida a servidor) para boletines PDF/UA-1 (EN 301 549 §10) y tablas CSV/JSON-stat"
       - "Exportación abierta de informes derivados en CSV y grafos semánticos DCAT JSON-LD bajo licencia CC-BY 4.0"
+    screenshots:
+      - "docs/observatory-overview.png"
   fr:
     localisedName: "Observatoire Européen des Données Ouvertes et de l'Accessibilité Documentaire Publique"
     shortDescription: "Application open-source de réutilisation évaluant data.gouv.fr, datos.gob.es et data.europa.eu selon DCAT-AP v3 et RGAA 4.1 / EN 301 549."
