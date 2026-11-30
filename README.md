@@ -85,9 +85,6 @@ eu-open-data-accessibility-observatory/
 
 ---
 
-## Maintainer & Companion Technical Research
+## License & Maintainer
 
-Developed and maintained by **Islam Ayoub** at the **Utilvo Document & Open-Data Accessibility Lab** ([utilvo.com](https://utilvo.com)):
-- Companion browser-based ISO 14289-1 & Matterhorn Protocol inspection engine: [Utilvo PDF/UA Accessibility Checker](https://utilvo.com/pdf-tools/pdf-accessibility-checker)
-
-Licensed under the [MIT License](./LICENSE). Derived benchmark datasets are released under **CC-BY 4.0** with full attribution to `datos.gob.es`, `data.gouv.fr`, `data.europa.eu`, and `dane.gov.pl`.
+Released under the [MIT License](./LICENSE). Derived benchmark datasets are released under **CC-BY 4.0** with full attribution to `datos.gob.es`, `data.gouv.fr`, `opendata.swiss`, `data.europa.eu`, and `dane.gov.pl`. Maintained by Islam Ayoub ([Utilvo](https://utilvo.com)).
