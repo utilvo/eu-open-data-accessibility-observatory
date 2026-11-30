@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatorio Europeo de Datos Abiertos y Accesibilidad Documental (DCAT-AP v3 &amp; EN 301 549)</title>
+  <meta name="description" content="Aplicación abierta de reutilización de datos públicos oficiales de datos.gob.es, data.gouv.fr, data.europa.eu y dane.gov.pl para auditar metadatos DCAT-AP, formatos 5 estrellas y accesibilidad documental EN 301 549 / PDF/UA-1." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://datos.gob.es https://www.data.gouv.fr https://data.europa.eu https://api.dane.gov.pl;" />
+  <link rel="stylesheet" href="./web/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "European Public-Sector Open-Data & Document Accessibility Observatory",
+    "alternateName": "Observatorio Europeo de Datos Abiertos y Accesibilidad Documental del Sector Público",
+    "applicationCategory": "GovernmentApplication",
+    "operatingSystem": "All",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/utilvo/eu-open-data-accessibility-observatory",
+    "author": {
+      "@type": "Organization",
+      "name": "Utilvo Document & Open-Data Accessibility Lab",
+      "url": "https://utilvo.com"
+    },
+    "isBasedOn": [
+      "https://datos.gob.es/es/catalogo",
+      "https://www.data.gouv.fr/fr/datasets/observatoire-de-laccessibilite-numerique-rgaa/",
+      "https://data.europa.eu/data/datasets",
+      "https://dane.gov.pl/pl/dataset"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal / Skip to main content</a>
+
+  <div class="gov-topbar" role="region" aria-label="Selector de idioma y estándares">
+    <div class="gov-topbar-inner">
+      <div>
+        <strong>DCAT-AP v3.0 · EN 301 549 v3.2.1 · ISO 14289-1 (PDF/UA-1)</strong>
+        <span style="opacity:0.85;margin-left:8px;">| datos.gob.es · data.gouv.fr · data.europa.eu · dane.gov.pl</span>
+      </div>
+      <div class="lang-switcher" role="group" aria-label="Idioma de la interfaz">
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES · Español</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR · Français</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN · English</button>
+        <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false">PL · Polski</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge" data-i18n="badge">Reutilización Oficial de Datos Abiertos · DCAT-AP v3 &amp; EN 301 549</div>
+      <h1 data-i18n="title">Observatorio Europeo de Datos Abiertos y Accesibilidad Documental del Sector Público</h1>
+      <p data-i18n="subtitle">
+        Aplicación abierta de reutilización que analiza en tiempo real conjuntos de datos oficiales de datos.gob.es, data.gouv.fr, data.europa.eu y dane.gov.pl, evaluando la calidad de metadatos DCAT-AP, el índice de formatos abiertos de 5 estrellas y el cumplimiento de accesibilidad documental EN 301 549 / Real Decreto 1112/2018 (PDF/UA-1, CSV y JSON-stat).
+      </p>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="Secciones del observatorio">
+    <div class="nav-tabs-inner" role="tablist">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="catalog" data-i18n="tabCatalog">
+        1. Catálogo Reutilizado e Indicadores
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="publishers" data-i18n="tabPublishers">
+        2. Comparativa de Organismos Públicos
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="auditor" data-i18n="tabAuditor">
+        3. Auditor Local EN 301 549 (PDF/UA &amp; CSV)
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="methodology" data-i18n="tabMethodology">
+        4. Metodología, API y Fuentes Oficiales
+      </button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- KPI Summary -->
+    <section class="kpi-grid" aria-label="Indicadores clave">
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-datasets">50</div>
+        <div class="kpi-label" data-i18n="kpiDatasets">Conjuntos Oficiales Analizados</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-dcat">--</div>
+        <div class="kpi-label" data-i18n="kpiAvgDcat">Puntuación Media DCAT-AP v3</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-machine">--</div>
+        <div class="kpi-label" data-i18n="kpiMachineReadable">Formatos Legibles por Máquina (≥3★)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-pdf">--</div>
+        <div class="kpi-label" data-i18n="kpiPdfClause10">Distribuciones sujetas a EN 301 549 §10 (PDF)</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: Official Catalog Explorer -->
+    <section id="panel-catalog" class="tab-panel" role="tabpanel">
+      <div class="charts-row">
+        <div class="panel" style="margin-bottom:0;">
+          <h2 data-i18n="chartStarsTitle">Distribución del Modelo de 5 Estrellas de Datos Abiertos</h2>
+          <div id="chart-stars"></div>
+        </div>
+        <div class="panel" style="margin-bottom:0;">
+          <h2 data-i18n="chartPortalsTitle">Cobertura por Catálogo Oficial Reutilizado</h2>
+          <div id="chart-portals"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="filter-portal" data-i18n="filterPortal">Portal Nacional / Europeo</label>
+            <select id="filter-portal">
+              <option value="all" data-i18n="filterAllPortals">Todos los portales soberanos (ES · FR · UE · PL)</option>
+              <option value="datos.gob.es">España — datos.gob.es (Iniciativa Aporta)</option>
+              <option value="data.gouv.fr">France — data.gouv.fr (DINUM / Etalab)</option>
+              <option value="data.europa.eu">European Union — data.europa.eu</option>
+              <option value="dane.gov.pl">Polska — dane.gov.pl (Ministerstwo Cyfryzacji)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="filter-format" data-i18n="filterFormat">Formato de Distribución</label>
+            <select id="filter-format">
+              <option value="all" data-i18n="filterAllFormats">Todos los formatos</option>
+              <option value="csv">CSV (3★ Tabular)</option>
+              <option value="json">JSON / JSON-stat (3★–4★)</option>
+              <option value="xml">XML (3★)</option>
+              <option value="rdf">RDF / JSON-LD (5★ Linked Data)</option>
+              <option value="xlsx">XLS / XLSX (2★)</option>
+              <option value="pdf">PDF (1★ Sujeto a EN 301 549 §10)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="filter-stars" data-i18n="filterStars">Nivel 5 Estrellas (Tim Berners-Lee)</label>
+            <select id="filter-stars">
+              <option value="all" data-i18n="filterAllStars">Todos los niveles (1★ a 5★)</option>
+              <option value="5">★★★★★ (5★ Linked Open Data)</option>
+              <option value="4">★★★★☆ (4★ GeoJSON / JSON-stat / W3C)</option>
+              <option value="3">★★★☆☆ (3★ CSV / JSON / XML / ODS)</option>
+              <option value="2">★★☆☆☆ (2★ XLS / XLSX)</option>
+              <option value="1">★☆☆☆☆ (1★ PDF / HTML)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="search-input">Búsqueda textual / Search</label>
+            <input type="search" id="search-input" placeholder="Filtrar por ministerio, título, BOE, RGAA..." />
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="live-api-bar">
+            <label for="live-query-input" style="font-size:13px;font-weight:600;" data-i18n="liveQueryLabel">
+              Consulta en vivo a la API oficial del portal:
+            </label>
+            <input type="text" id="live-query-input" value="presupuestos" aria-label="Término de consulta API en vivo" />
+            <button type="button" id="btn-live-query" class="btn btn-primary" data-i18n="liveQueryBtn">
+              Consultar API Oficial en Vivo
+            </button>
+            <span id="live-query-status" style="font-size:12.5px;color:#344054;" aria-live="polite"></span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btn-export-csv" class="btn" data-i18n="exportCsvBtn">Exportar Informe Derivado (CSV)</button>
+            <button type="button" id="btn-export-jsonld" class="btn" data-i18n="exportJsonLdBtn">Exportar Grafo DCAT JSON-LD</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colDataset">Conjunto de Datos Oficial &amp; Fuente</th>
+              <th data-i18n="colPublisher">Organismo Público / Ministerio</th>
+              <th data-i18n="colFormats">Formatos</th>
+              <th data-i18n="colStars">Índice 5★</th>
+              <th data-i18n="colDcat">Calidad DCAT-AP</th>
+              <th data-i18n="colClause10">Riesgo Documental</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: Publisher / Ministry Benchmarks -->
+    <section id="panel-publishers" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel table-wrap">
+        <h2 data-i18n="pubTableTitle">Clasificación de Organismos Públicos por Madurez DCAT-AP y Apertura Técnica</h2>
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="pubColOrg">Organismo / Institución Pública</th>
+              <th data-i18n="pubColPortal">Catálogo</th>
+              <th data-i18n="pubColCount">Conjuntos</th>
+              <th data-i18n="pubColAvgDcat">Media DCAT-AP</th>
+              <th data-i18n="pubColStars">Media 5★</th>
+              <th data-i18n="pubColMachine">% Legible Máquina</th>
+              <th data-i18n="pubColPdfLock">% Dependencia PDF</th>
+            </tr>
+          </thead>
+          <tbody id="publishers-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: Local EN 301 549 PDF/UA & CSV/JSON-stat Inspector -->
+    <section id="panel-auditor" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel">
+        <h2 data-i18n="auditorTitle">Inspector Local de Documentos Oficiales y Tablas Abiertas (100% en Memoria del Navegador)</h2>
+        <p style="color:#344054;margin-top:0;" data-i18n="auditorDesc">
+          Verifique boletines oficiales (BOE, DOGC, BOP), resoluciones administrativas en PDF frente a la norma europea EN 301 549 Cláusula 10 / ISO 14289-1 (PDF/UA-1), o valide distribuciones CSV / JSON-stat (INE, Eurostat) sin enviar ningún archivo a servidores externos.
+        </p>
+
+        <div id="auditor-dropzone" class="dropzone">
+          <p style="margin:0 0 10px;font-weight:600;" data-i18n="dropPrompt">
+            Arrastre aquí un archivo oficial (.pdf, .csv, .json) o selecciónelo desde su equipo
+          </p>
+          <input type="file" id="auditor-file-input" accept=".pdf,.csv,.tsv,.json,.jsonld" hidden />
+          <button type="button" id="btn-select-file" class="btn btn-primary" data-i18n="selectFileBtn">Seleccionar archivo local</button>
+        </div>
+
+        <div>
+          <strong style="font-size:13.5px;" data-i18n="sampleTitle">O ejecute una prueba inmediata con muestras sintéticas de referencia:</strong>
+          <div class="sample-buttons">
+            <button type="button" id="sample-pdf-pass" class="btn" data-i18n="samplePdfPass">Probar Boletín PDF/UA-1 Conforme (RD 1112/2018)</button>
+            <button type="button" id="sample-pdf-fail" class="btn" data-i18n="samplePdfFail">Probar Decreto PDF Sin Etiquetar (Fallo EN 301 549)</button>
+            <button type="button" id="sample-csv-pass" class="btn" data-i18n="sampleCsvPass">Probar Serie Estadística CSV/UTF-8</button>
+            <button type="button" id="sample-jsonstat" class="btn" data-i18n="sampleJsonStat">Probar Cubo Multidimensional JSON-stat 2.0 (INE)</button>
+          </div>
+        </div>
+
+        <p style="font-size:12.5px;color:#065f46;background:#ecfdf3;padding:8px 12px;border-radius:6px;margin-top:14px;" data-i18n="privacyNotice">
+          Garantía de Privacidad y Soberanía de Datos: Cero telemetría, cero cookies comerciales y procesamiento 100% local mediante Uint8Array.
+        </p>
+
+        <div id="audit-output" class="audit-result-card" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Methodology, APIs & Official Data Attribution -->
+    <section id="panel-methodology" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel">
+        <h2 data-i18n="methodTitle">Fundamento Normativo, Conjuntos Reutilizados y Código Abierto</h2>
+        <p>
+          Esta plataforma se fundamenta íntegramente en la reutilización directa de catálogos públicos abiertos conforme a la
+          <strong>Directiva (UE) 2019/1024</strong> relativa a los datos abiertos y la reutilización de la información del sector público,
+          la <strong>Directiva (UE) 2016/2102</strong> sobre la accesibilidad de los sitios web y aplicaciones para dispositivos móviles de los organismos del sector público,
+          la norma técnica armonizada <strong>EN 301 549 v3.2.1 (Cláusula 10: Documentos no web)</strong>, el <strong>Real Decreto 1112/2018</strong> (España) y el referencial <strong>RGAA 4.1</strong> (Francia).
+        </p>
+        <h3>Fuentes Oficiales de Datos Abiertos Reutilizadas (APIs Primarias)</h3>
+        <ul>
+          <li><strong>España — Catálogo Nacional de Datos Abiertos (<a href="https://datos.gob.es/es/catalogo" target="_blank" rel="noopener">datos.gob.es</a> · Iniciativa Aporta / Red.es):</strong> API Linked Data RDF/JSON (<code>https://datos.gob.es/apidata/catalog/dataset.json</code>), incluyendo conjuntos de accesibilidad, boletines oficiales, transparencia y administración electrónica bajo <a href="https://datos.gob.es/es/avisolegal" target="_blank" rel="noopener">Aviso Legal datos.gob.es</a>.</li>
+          <li><strong>Francia — Plateforme Ouverte des Données Publiques (<a href="https://www.data.gouv.fr" target="_blank" rel="noopener">data.gouv.fr</a> · DINUM / Etalab):</strong> API REST v1 (<code>https://www.data.gouv.fr/api/1/datasets/</code>), reutilizando el <em>Observatoire de l'accessibilité numérique (RGAA)</em> y el <em>Observatoire de la qualité des démarches en ligne</em> bajo <em>Licence Ouverte / Open Licence 2.0</em>.</li>
+          <li><strong>Unión Europea — Portal Oficial de Datos Europeos (<a href="https://data.europa.eu" target="_blank" rel="noopener">data.europa.eu</a> · Oficina de Publicaciones de la UE):</strong> API Hub DCAT-AP (<code>https://data.europa.eu/api/hub/search/search</code>) bajo <em>CC-BY 4.0</em>.</li>
+          <li><strong>Polonia — Portal Otwartych Danych (<a href="https://dane.gov.pl" target="_blank" rel="noopener">dane.gov.pl</a> · Ministerstwo Cyfryzacji):</strong> API v1.4 (<code>https://api.dane.gov.pl/1.4/datasets</code>) sobre <em>dostępność cyfrowa</em>.</li>
+        </ul>
+
+        <h3>Ecosistema Técnico de Código Abierto e Inspección Profunda</h3>
+        <ul>
+          <li>Repositorio fuente completo, CLI y suite de pruebas automatizadas (MIT License &amp; <code>publiccode.yml</code>): <a href="https://github.com/utilvo/eu-open-data-accessibility-observatory" target="_blank" rel="noopener">github.com/utilvo/eu-open-data-accessibility-observatory</a></li>
+          <li>Motor complementario de verificación profunda ISO 14289-1 (PDF/UA) y Matterhorn Protocol en navegador: <a href="https://utilvo.com/pdf-tools/pdf-accessibility-checker" target="_blank" rel="noopener">Utilvo PDF/UA Accessibility Inspector</a></li>
+          <li>Editor y validador de esquemas tabulares CSV abiertos en cliente: <a href="https://utilvo.com/developer-utilities/csv-viewer-editor" target="_blank" rel="noopener">Utilvo Open CSV Schema Viewer</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gov-footer">
+    <div class="gov-footer-grid">
+      <div>
+        <strong style="color:#fff;">Observatorio Europeo de Datos Abiertos y Accesibilidad Documental</strong>
+        <p style="margin:8px 0 0;" data-i18n="footerMaintainer">
+          Proyecto de software libre (Licencia MIT / PublicCode) desarrollado por el Laboratorio de Accesibilidad Documental y Datos Abiertos de Utilvo.
+        </p>
+      </div>
+      <div>
+        <strong style="color:#fff;">Estándares y Reutilización Abierta</strong>
+        <ul style="margin:8px 0 0;padding-left:18px;">
+          <li>Datos derivados publicados bajo licencia abierta <strong>CC-BY 4.0</strong></li>
+          <li>Código fuente auditado bajo licencia <strong>MIT</strong> (<a href="./publiccode.yml">publiccode.yml</a>)</li>
+          <li>Atribución directa a <a href="https://datos.gob.es" target="_blank" rel="noopener">datos.gob.es</a>, <a href="https://www.data.gouv.fr" target="_blank" rel="noopener">data.gouv.fr</a>, <a href="https://data.europa.eu" target="_blank" rel="noopener">data.europa.eu</a> y <a href="https://dane.gov.pl" target="_blank" rel="noopener">dane.gov.pl</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong style="color:#fff;">Documentación e Investigación</strong>
+        <ul style="margin:8px 0 0;padding-left:18px;">
+          <li><a href="https://github.com/utilvo/eu-open-data-accessibility-observatory" target="_blank" rel="noopener">Código Fuente y CLI (GitHub)</a></li>
+          <li><a href="https://utilvo.com/pdf-tools/pdf-accessibility-checker" target="_blank" rel="noopener">Auditor Profundo ISO 14289-1 (PDF/UA)</a></li>
+          <li><a href="https://utilvo.com" target="_blank" rel="noopener">Laboratorio Técnico Utilvo</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./web/app.js"></script>
+</body>
+</html>

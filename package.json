@@ -1,0 +1,45 @@
+{
+  "name": "eu-open-data-accessibility-observatory",
+  "version": "1.0.0",
+  "description": "European Public-Sector Open-Data & Document Accessibility Observatory (DCAT-AP v3, 5-Star Open Data, EN 301 549 Clause 10 / ISO 14289-1 PDF/UA-1, CSV & JSON-stat) reusing official catalogs from datos.gob.es, data.gouv.fr, data.europa.eu, and dane.gov.pl.",
+  "type": "module",
+  "main": "./src/index.js",
+  "bin": {
+    "observatory": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests/observatory.test.js",
+    "summary": "node src/cli.js summary",
+    "sync": "python scripts/sync_catalogs.py"
+  },
+  "keywords": [
+    "open-data",
+    "datos-abiertos",
+    "data-gouv-fr",
+    "datos-gob-es",
+    "data-europa-eu",
+    "dane-gov-pl",
+    "dcat-ap",
+    "en-301-549",
+    "pdf-ua",
+    "iso-14289-1",
+    "rgaa",
+    "rd-1112-2018",
+    "json-stat",
+    "public-sector"
+  ],
+  "author": {
+    "name": "Islam Ayoub (Utilvo Document & Open-Data Accessibility Lab)",
+    "email": "info@utilvo.com",
+    "url": "https://utilvo.com"
+  },
+  "license": "MIT",
+  "homepage": "https://utilvo.github.io/eu-open-data-accessibility-observatory/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/utilvo/eu-open-data-accessibility-observatory.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

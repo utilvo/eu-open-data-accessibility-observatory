@@ -1,0 +1,75 @@
+publiccodeYmlVersion: "0.4"
+name: "European Public-Sector Open-Data & Document Accessibility Observatory"
+applicationSuite: "Utilvo Open-Data & Document Accessibility Research"
+url: "https://github.com/utilvo/eu-open-data-accessibility-observatory"
+landingURL: "https://utilvo.github.io/eu-open-data-accessibility-observatory/?lang=es"
+softwareVersion: "1.0.0"
+releaseDate: "2026-11-30"
+platforms:
+  - web
+  - linux
+  - windows
+  - macos
+categories:
+  - data-analytics
+  - data-collection
+  - compliance-management
+  - document-management
+developmentStatus: stable
+softwareType: "standalone/web"
+legal:
+  license: MIT
+  mainCopyrightOwner: "Utilvo Document & Open-Data Accessibility Lab"
+  repoOwner: "utilvo"
+maintenance:
+  type: "community"
+  contacts:
+    - name: "Islam Ayoub"
+      email: "info@utilvo.com"
+      affiliation: "Utilvo Document & Open-Data Accessibility Lab (https://utilvo.com)"
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - es
+    - fr
+    - en
+    - pl
+description:
+  es:
+    localisedName: "Observatorio Europeo de Datos Abiertos y Accesibilidad Documental del Sector Público"
+    shortDescription: "Plataforma abierta de reutilización que audita catálogos oficiales (datos.gob.es, data.gouv.fr, data.europa.eu) bajo DCAT-AP v3 y EN 301 549."
+    longDescription: >
+      Aplicación interactiva, librería ESM y herramienta de línea de comandos (CLI) diseñada para reutilizar conjuntos
+      de datos públicos oficiales del Catálogo Nacional de Datos Abiertos de España (datos.gob.es - Iniciativa Aporta),
+      Francia (data.gouv.fr - DINUM/Etalab), Unión Europea (data.europa.eu) y Polonia (dane.gov.pl). Evalúa de forma
+      objetiva la completitud de metadatos DCAT-AP v3, el modelo de 5 estrellas de formatos abiertos y la conformidad
+      de boletines y documentos administrativos en PDF frente a la norma EN 301 549 Cláusula 10 / Real Decreto 1112/2018
+      (ISO 14289-1 PDF/UA-1), así como tablas CSV y cubos estadísticos JSON-stat 2.0.
+    features:
+      - "Conexión directa y normalización de conjuntos oficiales de datos.gob.es, data.gouv.fr, data.europa.eu y dane.gov.pl"
+      - "Evaluación automatizada DCAT-AP v3 e índice de 5 estrellas de Tim Berners-Lee por ministerio u organismo"
+      - "Auditor local 100% en memoria (cero subida a servidor) para boletines PDF/UA-1 (EN 301 549 §10) y tablas CSV/JSON-stat"
+      - "Exportación abierta de informes derivados en CSV y grafos semánticos DCAT JSON-LD bajo licencia CC-BY 4.0"
+  fr:
+    localisedName: "Observatoire Européen des Données Ouvertes et de l'Accessibilité Documentaire Publique"
+    shortDescription: "Application open-source de réutilisation évaluant data.gouv.fr, datos.gob.es et data.europa.eu selon DCAT-AP v3 et RGAA 4.1 / EN 301 549."
+    longDescription: >
+      Observatoire civique et bibliothèque logicielle réutilisant les jeux de données officiels de data.gouv.fr
+      (notamment l'Observatoire de l'accessibilité numérique RGAA et les démarches en ligne de la DINUM), datos.gob.es,
+      data.europa.eu et dane.gov.pl pour mesurer la qualité des métadonnées DCAT-AP, l'ouverture des formats (5 étoiles)
+      et l'accessibilité des documents bureautiques publics (PDF/UA-1 ISO 14289-1, CSV, JSON-stat).
+    features:
+      - "Réutilisation directe de l'API officielle data.gouv.fr et des catalogues européens"
+      - "Classement des producteurs publics selon le score DCAT-AP v3 et le ratio de formats ouverts"
+      - "Inspecteur local sans serveur pour les documents administratifs PDF/UA-1 (EN 301 549 §10 / RGAA 4.1)"
+  en:
+    shortDescription: "Open-source civic re-use platform auditing official European open-data catalogs against DCAT-AP v3 & EN 301 549."
+    longDescription: >
+      Multi-module web observatory, ESM SDK, and CLI tool that ingests and cross-analyzes official public-sector datasets
+      from datos.gob.es, data.gouv.fr, data.europa.eu, and dane.gov.pl. Computes DCAT-AP v3 metadata quality scores,
+      5-Star Open Data machine-readability ratios, and provides a 100% client-side EN 301 549 Clause 10 (ISO 14289-1 PDF/UA-1)
+      & CSV/JSON-stat compliance inspector for official gazettes and statistical tables.
+    features:
+      - "Live REST connectors & verified snapshots across 4 sovereign European open-data portals"
+      - "Ministry-level DCAT-AP v3 and 5-Star Open Data benchmarking with CSV and DCAT JSON-LD export"
+      - "Zero-upload in-memory PDF/UA-1 (ISO 14289-1) and CSV/JSON-stat 2.0 structural validator"
